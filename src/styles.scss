@@ -7,6 +7,7 @@ body {
     background-color: #f8f9fa;
     color: #343a40;
     line-height: 1.6;
+    font-size: 1rem;
 }
 
 h1, h2 {
@@ -140,12 +141,12 @@ button:hover, .button:hover {
     padding: 15px;
     background-color: #e9ecef;
     border-radius: 5px;
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 .invoice {
     font-family: 'Tahoma', sans-serif;
-    font-size: 12px;
+    font-size: 1rem;
     color: #333333;
     background-color: #FFFFFF;
     padding: 20px;
@@ -158,11 +159,11 @@ button:hover, .button:hover {
 .table {
     height: 842px;
     width: 595px;
-    font-size: 12px;
+    font-size: 1rem;
 }
 
 .invoiceDates {
-    font-size: 12px;
+    font-size: 1rem;
 }
 
 .dateBox {
@@ -181,32 +182,32 @@ button:hover, .button:hover {
 }
 
 .invoiceNumber {
-    font-size: 14px;
+    font-size: 1rem;
     font-weight: bold;
 }
 
 .tableHeader {
-    font-size: 12px;
+    font-size: 1rem;
     background-color: #f2f2f2;
 }
 
 .tableCell {
-    font-size: 12px;
+    font-size: 1rem;
 }
 
 .amountInWords {
-    font-size: 12px;
+    font-size: 1rem;
     width: 50%;
 }
 
 .footer {
-    font-size: 12px;
+    font-size: 1rem;
     text-align: justify;
 }
 
 .footerDetails {
     border-top: double medium #CCCCCC;
-    font-size: 12px;
+    font-size: 1rem;
 }
 
 .footerDetailsBox {
@@ -230,7 +231,7 @@ button:hover, .button:hover {
     padding-left: 35px;
     margin-bottom: 20px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 1rem;
     user-select: none;
 }
 
@@ -298,18 +299,18 @@ button:hover, .button:hover {
         height: auto;
     }
     .clientDetails, .invoiceDates, .footerDetails {
-        font-size: 10px;
+        font-size: 1rem;
     }
 
     .dateBox {
         padding: 2px;
     }
     .invoiceNumber {
-        font-size: 12px;
+        font-size: 1rem;
     }
 
     .tableHeader, .tableCell, .amountInWords, .footer, .footerDetails {
-        font-size: 10px;
+        font-size: 1rem;
     }
 
     .dateLabel, .dateValue {

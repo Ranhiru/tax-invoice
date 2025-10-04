@@ -11,7 +11,7 @@ const InvoiceDetailsForm = ({ onChange }) => {
         const dateString = date.toISOString().split('T')[0];
         setInvoiceDate(dateString);
         setInvoiceNumber(`${dateString.replace(/-/g, '')}-0001`);
-        
+
         const dueDate = new Date(date);
         dueDate.setDate(dueDate.getDate() + 30);
         const dueDateString = dueDate.toISOString().split('T')[0];
@@ -25,9 +25,9 @@ const InvoiceDetailsForm = ({ onChange }) => {
     const handleDateChange = (e) => {
         const newInvoiceDate = e.target.value;
         setInvoiceDate(newInvoiceDate);
-        
+
         setInvoiceNumber(`${newInvoiceDate.replace(/-/g, '')}-0001`);
-        
+
         const newDueDate = new Date(newInvoiceDate);
         newDueDate.setDate(newDueDate.getDate() + 30);
         const newDueDateString = newDueDate.toISOString().split('T')[0];
@@ -53,14 +53,14 @@ const InvoiceDetailsForm = ({ onChange }) => {
                 <div className="row">
                     <div className="group col-md-5">
                         <label htmlFor="invoiceDate">Invoice Date</label>
-                        <input id="invoiceDate" type="date" value={invoiceDate} onChange={handleDateChange} className="form-control form-control-lg" />
+                        <input id="invoiceDate" type="date" value={invoiceDate} onChange={handleDateChange} className="form-control" />
                     </div>
                     <div className="group col-md-5">
                         <label htmlFor="dueDate">Due Date</label>
-                        <input id="dueDate" type="date" value={dueDate} onChange={handleDueDateChange} className="form-control form-control-lg" />
+                        <input id="dueDate" type="date" value={dueDate} onChange={handleDueDateChange} className="form-control" />
                     </div>
                 </div>
-                <div className="row">                    
+                <div className="row">
                     <div className="group col-md-5">
                         <label htmlFor="invoiceNumber">Invoice Number</label>
                         <input id="invoiceNumber" type="text" value={invoiceNumber} onChange={handleNumberChange} className="form-control" />
