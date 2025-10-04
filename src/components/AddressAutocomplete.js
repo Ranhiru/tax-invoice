@@ -33,7 +33,7 @@ const AddressAutocomplete = ({ onPlaceSelected, placeholder, id, className }) =>
 
                 element.style.display = 'block';
                 element.style.width = '100%';
-                element.style.minHeight = '47px';
+                element.style.height = '40px';
                 element.style.padding = '0';
 
                 // Restrict results to Australia while both old and new APIs coexist.

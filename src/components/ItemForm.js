@@ -85,7 +85,7 @@ const ItemForm = ({ items, onChange }) => {
                                 <input type="number" name="price" placeholder="Price" value={item.price} onChange={(e) => handleItemChange(index, e)} className="form-control pl-4" />
                             </div>
                             <div className="col-md-2">
-                                <select name="gst" value={item.gst} onChange={(e) => handleItemChange(index, e)} className="form-control gst-dropdown form-control-lg">
+                                <select name="gst" value={item.gst} onChange={(e) => handleItemChange(index, e)} className="form-control gst-dropdown">
                                     <option value="no">No GST</option>
                                     <option value="add">Add GST</option>
                                     <option value="inclusive">Incl. GST</option>

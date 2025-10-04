@@ -67,7 +67,7 @@ const InvoiceDetailsForm = ({ onChange }) => {
                     </div>
                     <div className="group col-md-5">
                         <label htmlFor="currency">Currency</label>
-                        <select id="currency" value={currency} onChange={handleCurrencyChange} className="form-control form-control-lg">
+                        <select id="currency" value={currency} onChange={handleCurrencyChange} className="form-control">
                             <option value="">N/A</option>
                             <option value="AUD">AUD</option>
                             <option value="USD">USD</option>

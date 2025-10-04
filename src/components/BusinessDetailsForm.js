@@ -134,7 +134,7 @@ const BusinessDetailsForm = ({ onChange }) => {
                             </div>
                             <div className="group col-md-3">
                                 <label htmlFor="state">State</label>
-                                <select id="state" name="state" value={businessDetails.state} onChange={handleChange} className="form-control form-control-lg text-center">
+                                <select id="state" name="state" value={businessDetails.state} onChange={handleChange} className="form-control text-center">
                                     <option value=""></option>
                                     {AUSTRALIAN_STATES.map((state) => (
                                         <option key={state} value={state}>{state}</option>
