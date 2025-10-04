@@ -8,12 +8,12 @@ jest.mock('../AddressAutocomplete', () => ({ onPlaceSelected, id, placeholder, c
         // Simulate a place selection when a specific value is entered
         if (event.target.value === '123 Main St, Sydney NSW 2000') {
             onPlaceSelected({
-                address_components: [
-                    { long_name: '123', types: ['street_number'] },
-                    { long_name: 'Main St', types: ['route'] },
-                    { long_name: 'Sydney', types: ['locality'] },
-                    { short_name: 'NSW', types: ['administrative_area_level_1'] },
-                    { long_name: '2000', types: ['postal_code'] }
+                addressComponents: [
+                    { longText: '123', types: ['street_number'] },
+                    { longText: 'Main St', types: ['route'] },
+                    { longText: 'Sydney', types: ['locality'] },
+                    { shortText: 'NSW', longText: 'New South Wales', types: ['administrative_area_level_1'] },
+                    { longText: '2000', types: ['postal_code'] }
                 ]
             });
         }

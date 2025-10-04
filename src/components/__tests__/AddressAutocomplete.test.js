@@ -1,71 +1,89 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import AddressAutocomplete from '../AddressAutocomplete';
 
-// Mock the @react-google-maps/api components
-const mockGetPlace = jest.fn(() => ({
-    address_components: [
-        { long_name: '123', types: ['street_number'] },
-        { long_name: 'Main St', types: ['route'] },
-        { long_name: 'Sydney', types: ['locality'] },
-        { short_name: 'NSW', types: ['administrative_area_level_1'] },
-        { long_name: '2000', types: ['postal_code'] }
-    ]
-}));
-const mockAutocomplete = jest.fn(() => ({
-    getPlace: mockGetPlace
-}));
+class MockPlaceAutocompleteElement extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        const input = document.createElement('input');
+        input.setAttribute('data-testid', 'autocomplete-input');
+        this.shadowRoot.appendChild(input);
+    }
+}
 
-jest.mock('@react-google-maps/api', () => {
-    const React = require('react');
-    const MockAutocompleteComponent = ({ onLoad, onPlaceChanged, children }) => {
-        React.useLayoutEffect(() => {
-            const instance = mockAutocomplete();
-            if (onLoad) {
-                onLoad(instance);
-            }
-        }, []);
-
-        return React.cloneElement(children, {
-            'data-testid': 'autocomplete-input',
-            onChange: (e) => {
-                if (e.target.value === 'trigger place changed') {
-                    if (onPlaceChanged) onPlaceChanged();
-                }
-                if (children.props.onChange) children.props.onChange(e);
-            }
-        });
-    };
-
-    return {
-        Autocomplete: MockAutocompleteComponent,
-        LoadScript: ({ children }) => React.createElement('div', null, children)
-    };
-});
+if (!customElements.get('gmp-place-autocomplete')) {
+    customElements.define('gmp-place-autocomplete', MockPlaceAutocompleteElement);
+}
 
 describe('AddressAutocomplete', () => {
-    it('renders the input field', () => {
-        render(<AddressAutocomplete onPlaceSelected={jest.fn()} placeholder="Enter your address" />);
-        const input = screen.getByPlaceholderText('Enter your address');
-        expect(input).toBeInTheDocument();
+    beforeEach(() => {
+        window.google = {
+            maps: {
+                importLibrary: jest.fn().mockResolvedValue({
+                    PlaceAutocompleteElement: MockPlaceAutocompleteElement,
+                }),
+            },
+        };
     });
 
-    it('calls onPlaceSelected with the correct address components', () => {
+    afterEach(() => {
+        jest.resetAllMocks();
+        delete window.google;
+    });
+
+    it('renders the PlaceAutocompleteElement inside the container', async () => {
+        render(<AddressAutocomplete onPlaceSelected={jest.fn()} placeholder="Enter your address" />);
+
+        const container = screen.getByTestId('place-autocomplete-container');
+
+        await waitFor(() => {
+            expect(container.firstChild).toBeInstanceOf(MockPlaceAutocompleteElement);
+        });
+    });
+
+    it('invokes onPlaceSelected with normalised place data', async () => {
         const handlePlaceSelected = jest.fn();
         render(<AddressAutocomplete onPlaceSelected={handlePlaceSelected} placeholder="Enter your address" />);
-        const input = screen.getByTestId('autocomplete-input');
 
-        fireEvent.change(input, { target: { value: 'trigger place changed' } });
+        const container = screen.getByTestId('place-autocomplete-container');
 
-        expect(mockGetPlace).toHaveBeenCalled();
-        expect(handlePlaceSelected).toHaveBeenCalledWith(expect.objectContaining({
-            address_components: expect.arrayContaining([
-                expect.objectContaining({ long_name: '123', types: ['street_number'] }),
-                expect.objectContaining({ long_name: 'Main St', types: ['route'] }),
-                expect.objectContaining({ long_name: 'Sydney', types: ['locality'] }),
-                expect.objectContaining({ short_name: 'NSW', types: ['administrative_area_level_1'] }),
-                expect.objectContaining({ long_name: '2000', types: ['postal_code'] })
-            ])
-        }));
+        let element;
+        await waitFor(() => {
+            element = container.firstChild;
+            expect(element).toBeInstanceOf(MockPlaceAutocompleteElement);
+        });
+
+        const fetchFields = jest.fn().mockResolvedValue(undefined);
+        const place = {
+            fetchFields,
+            addressComponents: [
+                { longText: '123', types: ['street_number'] },
+                { longText: 'Main St', types: ['route'] },
+                { longText: 'Sydney', types: ['locality'] },
+                { shortText: 'NSW', longText: 'New South Wales', types: ['administrative_area_level_1'] },
+                { longText: '2000', types: ['postal_code'] },
+            ],
+            formattedAddress: '123 Main St, Sydney NSW 2000',
+        };
+
+        const event = new Event('gmp-select');
+        event.placePrediction = {
+            toPlace: () => place,
+        };
+
+        element.dispatchEvent(event);
+
+        await waitFor(() => {
+            expect(fetchFields).toHaveBeenCalled();
+            expect(handlePlaceSelected).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    addressComponents: expect.arrayContaining([
+                        expect.objectContaining({ longText: '123', types: ['street_number'] }),
+                    ]),
+                    formattedAddress: '123 Main St, Sydney NSW 2000',
+                })
+            );
+        });
     });
 });

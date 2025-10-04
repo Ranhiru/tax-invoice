@@ -58,6 +58,7 @@ function App() {
         <LoadScript
             googleMapsApiKey={googleMapsApiKey}
             libraries={libraries}
+            version="beta"
             loading="async"
         >
             <div className="App container my-4">
@@ -68,7 +69,7 @@ function App() {
                     </h1>
                     <p className="lead text-muted">Create professional tax invoices in minutes</p>
                 </header>
-                
+
                 <div className="row">
                     <div className="col-md-6 mb-4">
                         <div className="card shadow-sm h-100">
@@ -88,20 +89,20 @@ function App() {
                         </div>
                     </div>
                 </div>
-                
+
                 <div className="row mb-4">
                     <div className="col-md-12">
                         <div className="card shadow-sm">
                             <div className="card-body">
-                                <ItemForm 
-                                    items={items} 
-                                    onChange={handleItemsChange} 
+                                <ItemForm
+                                    items={items}
+                                    onChange={handleItemsChange}
                                 />
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
                 <div className="row mb-4">
                     <div className="col-md-12">
                         <div className="card shadow">
@@ -121,7 +122,7 @@ function App() {
                         </div>
                     </div>
                 </div>
-                
+
             </div>
         </LoadScript>
     );

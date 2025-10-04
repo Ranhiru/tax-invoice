@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import '../styles.scss';
 import { formatABN, formatACN } from '../utils/formatters';
 import { AUSTRALIAN_STATES } from '../utils/constants';
+import { extractAddressFields } from '../utils/address';
 import AddressAutocomplete from './AddressAutocomplete';
 
 const ClientDetailsForm = ({ onChange }) => {
@@ -31,33 +32,20 @@ const ClientDetailsForm = ({ onChange }) => {
         setClientDetails(details);
     }, []);
 
-    const handlePlaceSelected = (place) => {
-        if (!place || !place.address_components) {
-            console.error("Place or address components not found:", place);
-            return; // Exit if place or address_components are undefined
+    const handlePlaceSelected = (placeData) => {
+        const derived = extractAddressFields(placeData);
+
+        if (!derived) {
+            console.error('Place or address components not found:', placeData);
+            return;
         }
-        const addressComponents = place.address_components.reduce((acc, component) => {
-            const types = component.types;
-            if (types.includes('street_number')) {
-                acc.street_number = component.long_name;
-            } else if (types.includes('route')) {
-                acc.route = component.long_name;
-            } else if (types.includes('locality')) {
-                acc.suburb = component.long_name;
-            } else if (types.includes('administrative_area_level_1')) {
-                acc.state = component.short_name;
-            } else if (types.includes('postal_code')) {
-                acc.postcode = component.long_name;
-            }
-            return acc;
-        }, {});
 
         setClientDetails((prevDetails) => ({
             ...prevDetails,
-            street: `${addressComponents.street_number || ''} ${addressComponents.route || ''}`.trim(),
-            suburb: addressComponents.suburb || '',
-            state: addressComponents.state || '',
-            postcode: addressComponents.postcode || ''
+            street: derived.street || '',
+            suburb: derived.suburb || '',
+            state: derived.state || '',
+            postcode: derived.postcode || ''
         }));
     };
 
